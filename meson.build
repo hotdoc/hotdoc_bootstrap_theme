@@ -7,7 +7,7 @@ if not get_option('offline')
 	npm = find_program('npm', native: true)
 	message('Running npm install…')
 	res = run_command(
-	    npm, 'install', meson.current_source_dir(),
+	    npm, 'install', '--ignore-scripts', meson.current_source_dir(),
 	    check: true,
 	)
 endif
