@@ -1,11 +1,11 @@
 {
-  "name": "hotdoc_bootstrap_template",
+  "name": "hotdoc_bootstrap_theme",
   "version": "0.0.1",
   "description": "A hotdoc template",
   "main": "Gruntfile.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/MathieuDuponchelle/hotdoc_bootstrap_template.git"
+    "url": "https://github.com/hotdoc/hotdoc_bootstrap_theme.git"
   },
   "keywords": [
     "Hotdoc",
