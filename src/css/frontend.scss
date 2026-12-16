@@ -1,14 +1,14 @@
-@import "../../node_modules/bootstrap/less/bootstrap.less";
-@import "bootstrapxl.less";
-@import "hotdoc-variables.less";
+@import "hotdoc-variables";
+@import "../../node_modules/bootstrap-sass/assets/stylesheets/bootstrap";
+@import "bootstrapxl";
 
 .page_container {
-	&:extend(.container-fluid);
+	@extend .container-fluid;
 }
 
 // Account for the navbar, official solution
 body {
-	padding-top: @navbar-height;
+	padding-top: $navbar-height;
 }
 
 a, a:active, a:focus {
@@ -28,7 +28,7 @@ button, button:active, button:focus {
 #navbar-wrapper > ul > li {
 	> button {
 		margin: 0;
-		height: @navbar-height;
+		height: $navbar-height;
 	}
 }
 
@@ -78,14 +78,14 @@ video {
 
 .license-description {
 	width: 100%;
-	padding-bottom: @padding-large-vertical;
+	padding-bottom: $padding-large-vertical;
 	table {
-		background-color: @body-bg;
+	background-color: $body-bg;
 		width: 100%;
 		tbody tr td:nth-child(2) {
 			text-align: right;
 			a .license-logo {
-				max-width: @license-logo-max-width;
+				max-width: $license-logo-max-width;
 			}
 		}
 	}
@@ -94,7 +94,7 @@ video {
 // bootstrap default blockquotes are too obnoxiously large
 
 blockquote {
-	font-style: @blockquote-font-style;
+	font-style: $blockquote-font-style;
 }
 
 body {
@@ -124,7 +124,7 @@ body {
 		left: 0vw;
 	}
 
-	top: @navbar-height;
+	top: $navbar-height;
 	bottom: 0px;
 	word-wrap: break-word;
 
@@ -150,8 +150,8 @@ body.full-width {
 	text-align: left;
 
 	> * {
-		padding-left: floor((@grid-gutter-width / 2));
-		padding-right: floor((@grid-gutter-width / 2));
+		padding-left: floor($grid-gutter-width * .5);
+		padding-right: floor($grid-gutter-width * .5);
 		width: 100%;
 	}
 
@@ -170,18 +170,18 @@ body.full-width {
 	padding-top: 100vh;
 
 	> * {
-		padding-left: floor((@grid-gutter-width / 2));
-		padding-right: floor((@grid-gutter-width / 2));
+		padding-left: floor($grid-gutter-width * .5);
+		padding-right: floor($grid-gutter-width * .5);
 	}
 }
 
 // Allow easy customisation of the brand logo, defaults to home icon
 
 .hotdoc-navbar-brand {
-	height: @navbar-height;
-	padding: @padding-small-vertical;
-	padding-top: (@navbar-height - 30px) / 2;
-	padding-bottom: (@navbar-height - 30px) / 2;
+	height: $navbar-height;
+	padding: $padding-small-vertical;
+	padding-top: ($navbar-height - 30px) * .5;
+	padding-bottom: ($navbar-height - 30px) * .5;
 	float: left;
 
 	img {
@@ -208,14 +208,14 @@ body.full-width {
 	display: none;
 	text-align: left;
 	> * {
-		padding-left: floor((@grid-gutter-width / 2));
-		padding-right: floor((@grid-gutter-width / 2));
+		padding-left: floor($grid-gutter-width * .5);
+		padding-right: floor($grid-gutter-width * .5);
 	}
 }
 
 .search_result {
   > .search-match-type {
-    color: @search-match-type-text;
+    color: $search-match-type-text;
     > abbr {
       text-decoration: none;
       border: none;
@@ -223,7 +223,7 @@ body.full-width {
   }
 
   > .search-match-type[data-hotdoc-node-type="symbol"] {
-    color: @search-match-type-symbol;
+    color: $search-match-type-symbol;
   }
 
   > .search-match-type[data-hotdoc-node-type="h1"],
@@ -232,7 +232,7 @@ body.full-width {
   > .search-match-type[data-hotdoc-node-type="h4"],
   > .search-match-type[data-hotdoc-node-type="h5"],
   > .search-match-type[data-hotdoc-node-type="h6"] {
-    color: @search-match-type-heading;
+    color: $search-match-type-heading;
   }
 }
 
@@ -243,7 +243,7 @@ body.full-width {
   text-align: left;
   margin: 2px 0;
   padding: 8px 0;
-  background-color: @body-bg;
+  background-color: $body-bg;
 }
 
 .tt-suggestion {
@@ -253,13 +253,13 @@ body.full-width {
 
 .tt-suggestion:hover {
   cursor: pointer;
-  color: @body-bg;
-  background-color: @gray;
+  color: $body-bg;
+  background-color: $gray;
 }
 
 .tt-suggestion.tt-cursor {
-  color: @body-bg;
-  background-color: @brand-primary;
+  color: $body-bg;
+  background-color: $brand-primary;
 
 }
 
@@ -280,7 +280,7 @@ body.full-width {
 	margin-bottom: 0px;
 	border: 0px;
 	border-radius: 0px;
-	color: @navbar-default-color;
+	color: $navbar-default-color;
 	width: 16.66vw;
 
 	@media (max-width: 1200px) {
@@ -299,7 +299,7 @@ body.full-width {
 	position: fixed;
 	height: 100vh;
 	right: 0vw;
-  	background-color: @body-bg;
+	background-color: $body-bg;
 
 	@media (max-width: 1200px) {
 		margin-right: -50vw;
@@ -322,13 +322,13 @@ body.full-width {
 
 #sidenav-toggle, #toc-toggle {
 	font-size: 20px;
-	padding-top: (@navbar-height / 2) - 10px;
-	padding-bottom: (@navbar-height / 2) - 10px;
-	color: @navbar-default-toggle-icon-bar-bg;
+	padding-top: $navbar-height * .5 - 10px;
+	padding-bottom: $navbar-height * .5 - 10px;
+	color: $navbar-default-toggle-icon-bar-bg;
 }
 
 #lightmode-icon {
-  line-height: @navbar-height;
+  line-height: $navbar-height;
 	padding-right: 15px;
 }
 
@@ -356,7 +356,7 @@ body.full-width {
 	position: absolute;
 	top: 0;
 	left: 0;
-	bottom: @navbar-height;
+	bottom: $navbar-height;
 	right: 0px;
 	overflow-y: hidden;
 }
@@ -370,10 +370,10 @@ body.full-width {
 
 #toc-wrapper {
 	position: absolute;
-	top: @navbar-height;
+	top: $navbar-height;
 	left: 0;
 	right: 0;
-	bottom: @navbar-height;
+	bottom: $navbar-height;
 	overflow-y: auto;
 }
 
@@ -441,21 +441,20 @@ body:not(.toc-expanded) {
 }
 
 a[data-hotdoc-role='edit-button'] {
-  &:extend(.btn);
-  &:extend(.btn-xs);
-  &:extend(.btn-primary);
-  &:hover {.btn; .btn-xs; .btn-primary}
+  @extend .btn;
+  @extend .btn-xs;
+  @extend .btn-primary;
 }
 
 .edit-button {
   text-align: center;
-  min-height: @padding-xs-vertical + @padding-large-vertical + 10px;
-  padding-top: @padding-large-vertical;
+  min-height: $padding-xs-vertical + $padding-large-vertical + 10px;
+  padding-top: $padding-large-vertical;
 }
 
 nav[data-toggle='toc'] * {
-  border-left-color: @brand-success !important;
-  color: @text-color !important;
+  border-left-color: $brand-success !important;
+  color: $text-color !important;
 }
 
 nav[data-toggle='toc'] .nav > li > a {
@@ -488,11 +487,11 @@ nav[data-toggle='toc'] .nav > li > a {
 
 .base_symbol_container, #page-description, .csp-previewer, #subpages {
 	table, .authors-description {
-		&:extend(.table-responsive);
+		@extend .table-responsive;
 		table-layout: auto;
 		width: 100%;
 		margin-bottom: 10px;
-		background-color: @body-bg;
+		background-color: $body-bg;
 		thead,
 		tbody,
 		tfoot {
@@ -508,17 +507,17 @@ nav[data-toggle='toc'] .nav > li > a {
 }
 
 #search-mgn-glass {
-	width: @input-height-small;
-	height: @input-height-small;
-	line-height: @input-height-small;
+	width: $input-height-small;
+	height: $input-height-small;
+	line-height: $input-height-small;
 }
 
 #navbar-search-form {
-	margin-top: (@navbar-height - @input-height-small) / 2;
-	margin-bottom: (@navbar-height - @input-height-small) / 2;
+	margin-top: ($navbar-height - $input-height-small) * .5;
+	margin-bottom: ($navbar-height - $input-height-small) * .5;
 	padding-top: 0px;
 	padding-bottom: 0px;
-	padding-right: @padding-large-vertical;
+	padding-right: $padding-large-vertical;
 }
 
 #subpages {
@@ -586,7 +585,7 @@ body.no-script {
 }
 
 .search-alert {
-	&:extend(.alert);
+	@extend .alert;
 	margin-bottom: 1px;
 	height: 20px;
 	line-height: 20px;

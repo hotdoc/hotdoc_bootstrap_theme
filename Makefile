@@ -13,7 +13,7 @@ clean:
 
 SRC_THEME =
 
-LESS = node_modules/less/bin/lessc $(if $(LESS_INCLUDE_PATH),--include-path=$(LESS_INCLUDE_PATH),)
+SASS = node_modules/.bin/sass --quiet-deps --no-charset --no-source-map --silence-deprecation=import,global-builtin,slash-div,color-functions,if-function --load-path=src/css/stubs $(if $(SASS_INCLUDE_PATH),--load-path=$(SASS_INCLUDE_PATH),)
 
 # Copy individual files
 
@@ -30,7 +30,7 @@ endef
 
 SRC_JS = \
 	node_modules/jquery/dist/jquery.js \
-	node_modules/bootstrap/dist/js/bootstrap.js \
+	node_modules/bootstrap-sass/assets/javascripts/bootstrap.js \
 	node_modules/typeahead.js/dist/typeahead.jquery.min.js \
 	node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js \
 	node_modules/mustache/mustache.min.js \
@@ -74,26 +74,26 @@ SRC_THEME_META = \
 
 $(foreach meta_file,$(SRC_THEME_META),$(eval $(call COPY_template,dist/$(notdir $(meta_file)),$(meta_file))))
 
-# Compile less files
+# Compile sass files
 
-define LESS_template
-$(1): $(2) src/css/frontend.less src/css/sitenav.less src/css/bootstrapxl.less $(if $(LESS_INCLUDE_PATH),$(LESS_INCLUDE_PATH)/*,)
+define SASS_template
+$(1): $(2) src/css/frontend.scss src/css/sitenav.scss src/css/bootstrapxl.scss src/css/hotdoc-variables.scss $(if $(SASS_INCLUDE_PATH),$(SASS_INCLUDE_PATH)/*,)
 	@echo "Compiling $(2) to $(1)";
 	@set -e;
 	@mkdir -p dist/css;
-	@$(LESS) $(2) $(1);
+	@$(SASS) $(2) $(1);
 SRC_THEME += $(1)
 endef
 
-SRC_LESS = \
-	src/css/dark-frontend.less \
-	src/css/light-frontend.less \
-	src/css/dark-sitenav.less \
-	src/css/light-sitenav.less \
+SRC_SASS = \
+	src/css/dark-frontend.scss \
+	src/css/light-frontend.scss \
+	src/css/dark-sitenav.scss \
+	src/css/light-sitenav.scss \
 	$(NULL)
 
 
-$(foreach less_file,$(SRC_LESS),$(eval $(call LESS_template,dist/css/$(notdir $(basename $(less_file))).css,$(less_file))))
+$(foreach sass_file,$(SRC_SASS),$(eval $(call SASS_template,dist/css/$(notdir $(basename $(sass_file))).css,$(sass_file))))
 
 # Copy whole directories
 
@@ -108,12 +108,13 @@ SRC_THEME += $(1)
 endef
 
 SRC_DIRS = \
-	node_modules/bootstrap/dist/fonts \
 	src/images \
 	src/templates \
 	$(NULL)
 
 $(foreach src_dir,$(SRC_DIRS),$(eval $(call COPY_DIR_template,dist/$(notdir $(src_dir)),$(src_dir))))
+
+$(eval $(call COPY_DIR_template,dist/fonts,node_modules/bootstrap-sass/assets/fonts/bootstrap))
 
 theme.stamp: $(SRC_THEME)
 	touch theme.stamp
