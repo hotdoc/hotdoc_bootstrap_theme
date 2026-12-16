@@ -1,14 +1,14 @@
-@import "../../node_modules/bootstrap/less/bootstrap.less";
-@import "bootstrapxl.less";
-@import "hotdoc-variables.less";
+@import "hotdoc-variables";
+@import "../../node_modules/bootstrap-sass/assets/stylesheets/bootstrap";
+@import "bootstrapxl";
 
 body {
-	background-color: @navbar-default-bg;
+	background-color: $navbar-default-bg;
     height: 100vh;
 }
 
 .sidenav-panel-body {
-  &:extend(.panel-body);
+  @extend .panel-body;
   padding: 0px;
   padding-left: 5px;
 
@@ -19,23 +19,23 @@ body {
 }
 
 .sidenav-main-panel-body {
-  &:extend(.sidenav-panel-body);
+  @extend .sidenav-panel-body;
   padding: 0px;
 }
 
 .sidenav-panel-odd {
-	background-color: @navbar-default-bg;
+	background-color: $navbar-default-bg;
 }
 
 .sidenav-panel-even {
-	background-color: darken(@navbar-default-bg, 7%);
+	background-color: darken($navbar-default-bg, 7%);
 }
 
 .sidenav-panel-current {
 	> .panel-heading, > span > .panel-heading {
-		border-left: 3px solid @brand-success;
+		border-left: 3px solid $brand-success;
 		> .panel-title {
-			color: @brand-success;
+			color: $brand-success;
 		}
 	}
 }

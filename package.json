@@ -18,14 +18,14 @@
   },
   "dependencies": {
     "anchor-js": "^3.2.2",
-    "bootstrap": "^3.3.7",
+    "bootstrap-sass": "^3.4.3",
     "bootstrap-toc": "github:hotdoc/bootstrap-toc#gh-pages",
     "compare-versions": "~2.0.1",
     "jquery": "^3.7.1",
     "jquery-touchswipe": "^1.6.18",
-    "less": "^2.7.1",
     "malihu-custom-scrollbar-plugin": "^3.1.5",
     "mustache": "^2.2.1",
+    "sass": "^1.80.0",
     "typeahead.js": "^0.11.1"
   },
   "devDependencies": {

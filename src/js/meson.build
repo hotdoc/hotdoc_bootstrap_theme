@@ -13,7 +13,7 @@ js_files = files(
 
 npm_js_files = files(
     npm_files_dir / 'anchor-js/anchor.min.js',
-    npm_files_dir / 'bootstrap/dist/js/bootstrap.js',
+    npm_files_dir / 'bootstrap-sass/assets/javascripts/bootstrap.js',
     npm_files_dir / 'bootstrap-toc/dist/bootstrap-toc.min.js',
     npm_files_dir / 'compare-versions/index.js',
     npm_files_dir / 'jquery/dist/jquery.js',

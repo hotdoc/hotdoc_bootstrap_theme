@@ -32,15 +32,19 @@ mkdir build; meson build && ninja -C build
 
 Note that the build has been thought to be used as a meson
 subproject. You can easily reuse it setting up your own
-less variables (in a file called `theme/less` for example) as
+sass variables (in a file called `theme/sass` for example) as
 follow:
 
 ``` meson
 theme = subproject('hotdoc_bootstrap_theme',
-    default_options: ['less_include_path=' +
-    join_paths(meson.current_source_dir(), 'theme/less')]
+    default_options: ['sass_include_path=' +
+    join_paths(meson.current_source_dir(), 'theme/sass')]
 )
 ```
+
+The directory can contain `_variables.scss` (dark theme) and `_light-variables.scss`
+(light theme). They are imported before Bootstrap, so they can override any
+Bootstrap or hotdoc variable (see `src/css/hotdoc-variables.scss`).
 
 And then you can setup your theme in the meson build file as follow:
 

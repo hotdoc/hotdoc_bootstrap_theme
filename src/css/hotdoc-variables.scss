@@ -1,0 +1,19 @@
+// Glyphicons font location, relative to the compiled css
+$icon-font-path: "../fonts/" !default;
+
+// Navbar
+$navbar-height: 34px !default;
+
+// Fonts
+$font-size-base: 16px !default;
+$blockquote-font-size: $font-size-base !default;
+$blockquote-font-style: italic !default;
+
+// License
+
+$license-logo-max-width: 100px !default;
+
+// Colors for search match-types
+$search-match-type-symbol: orange !default;
+$search-match-type-heading: greenyellow !default;
+$search-match-type-text: violet !default;
